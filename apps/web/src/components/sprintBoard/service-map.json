@@ -1,0 +1,131 @@
+{
+  "defaultService": "KW-Hub",
+  "services": [
+    {
+      "name": "KW-Hub",
+      "aliases": ["Hub"],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-Hub",
+      "projectName": "KW-Hub"
+    },
+    {
+      "name": "XPO-Graph-Execution-Engine",
+      "aliases": ["GEE", "Graph Execution Engine"],
+      "repoPath": "/Users/donben01/Desktop/dev/XPO-Graph-Execution-Engine",
+      "projectName": "XPO-Graph-Execution-Engine"
+    },
+    {
+      "name": "KW-Graph-API",
+      "aliases": ["Graph API"],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-Graph-API",
+      "projectName": "KW-Graph-API"
+    },
+    {
+      "name": "KW-Analytics-Service",
+      "aliases": ["KAS", "Analytics Service"],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-Analytics-Service",
+      "projectName": "KW-Analytics-Service"
+    },
+    {
+      "name": "KW-DataModel-Manager",
+      "aliases": ["KDM", "DataModel Manager"],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-DataModel-Manager",
+      "projectName": "KW-DataModel-Manager"
+    },
+    {
+      "name": "API-Library",
+      "aliases": [],
+      "repoPath": "/Users/donben01/Desktop/dev/API-Library",
+      "projectName": "API-Library"
+    },
+    {
+      "name": "Batch-Execution-Service",
+      "aliases": [],
+      "repoPath": "/Users/donben01/Desktop/dev/Batch-Execution-Service",
+      "projectName": "Batch-Execution-Service"
+    },
+    {
+      "name": "CloudClient",
+      "aliases": ["Cloud Client"],
+      "repoPath": "/Users/donben01/Desktop/dev/CloudClient",
+      "projectName": "CloudClient"
+    },
+    {
+      "name": "Data-Model-Transcoder-Service",
+      "aliases": [],
+      "repoPath": "/Users/donben01/Desktop/dev/Data-Model-Transcoder-Service",
+      "projectName": "Data-Model-Transcoder-Service"
+    },
+    {
+      "name": "KW-Analytics-Mongo-Extract",
+      "aliases": ["Analytics Mongo Extract"],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-Analytics-Mongo-Extract",
+      "projectName": "KW-Analytics-Mongo-Extract"
+    },
+    {
+      "name": "KW-Engine",
+      "aliases": [],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-Engine",
+      "projectName": "KW-Engine"
+    },
+    {
+      "name": "KW-Kafka-Service",
+      "aliases": ["Kafka Service"],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-Kafka-Service",
+      "projectName": "KW-Kafka-Service"
+    },
+    {
+      "name": "KW-QA",
+      "aliases": [],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-QA",
+      "projectName": "KW-QA"
+    },
+    {
+      "name": "KW-Reporting",
+      "aliases": [],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-Reporting",
+      "projectName": "KW-Reporting"
+    },
+    {
+      "name": "KW-Split-Test",
+      "aliases": ["Split Test"],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-Split-Test",
+      "projectName": "KW-Split-Test"
+    },
+    {
+      "name": "KW-Web-Track",
+      "aliases": ["Web Track"],
+      "repoPath": "/Users/donben01/Desktop/dev/KW-Web-Track",
+      "projectName": "KW-Web-Track"
+    },
+    {
+      "name": "ProfileManagementClient",
+      "aliases": ["Profile Management Client"],
+      "repoPath": "/Users/donben01/Desktop/dev/ProfileManagementClient",
+      "projectName": "ProfileManagementClient"
+    },
+    {
+      "name": "Schema-Discovery-Service",
+      "aliases": [],
+      "repoPath": "/Users/donben01/Desktop/dev/Schema-Discovery-Service",
+      "projectName": "Schema-Discovery-Service"
+    },
+    {
+      "name": "Segment-Calculator",
+      "aliases": [],
+      "repoPath": "/Users/donben01/Desktop/dev/Segment-Calculator",
+      "projectName": "Segment-Calculator"
+    },
+    {
+      "name": "XDP-Batch-Engine",
+      "aliases": [],
+      "repoPath": "/Users/donben01/Desktop/dev/XDP-Batch-Engine",
+      "projectName": "XDP-Batch-Engine"
+    },
+    {
+      "name": "XPO-Arbiter-Service",
+      "aliases": ["Arbiter Service"],
+      "repoPath": "/Users/donben01/Desktop/dev/XPO-Arbiter-Service",
+      "projectName": "XPO-Arbiter-Service"
+    }
+  ]
+}

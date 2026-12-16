@@ -1,0 +1,253 @@
+/* Only the selected theme plays video. Other themes keep the navigation and status controls. */
+@layer components {
+  .woodland-video {
+    display: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .woodland-chat {
+    display: none;
+  }
+  [data-theme-id="night-woodland"] .woodland-chat {
+    @variant dark {
+      display: block;
+      container-type: size;
+      opacity: 0.1;
+      /* Fade the ink behind the reading column, not the text or controls. */
+      mask-image: radial-gradient(ellipse at center, #0008 12%, #000 85%);
+      .woodland-video {
+        display: block;
+        /* Turn the portrait loop sideways to cover wide panes without stretching it. */
+        @container (aspect-ratio > 1) {
+          width: 100cqh;
+          height: 100cqw;
+          transform-origin: top left;
+          transform: rotate(90deg) translateY(-100%);
+        }
+      }
+    }
+  }
+  [data-theme-id="night-woodland"] .woodland-sidebar {
+    .woodland-video {
+      display: block;
+      opacity: 0.09;
+      mask-image: linear-gradient(#000b, #000 16%, #000 80%, #0003);
+    }
+    .woodland-resting {
+      background: color-mix(in srgb, var(--sidebar) 93%, transparent);
+    }
+    @variant dark {
+      background: #09100f;
+      .woodland-video {
+        opacity: 0.85;
+      }
+
+      .group\/sidebar-row {
+        border-radius: 1rem;
+        box-shadow:
+          inset 0 0 0 1px #9fb2a14d,
+          0 4px 10px #0003;
+      }
+    }
+  }
+
+  .woodland-oracle {
+    --halo: 0.74;
+    padding-block: 0.45rem;
+    &[aria-current] {
+      --halo: 0.87;
+    }
+    &:hover,
+    &:focus-visible {
+      --halo: 1;
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 3%;
+      opacity: var(--halo);
+      background:
+        radial-gradient(ellipse closest-side, #ae7aff85 30%, #823dd94d 53%, transparent),
+        radial-gradient(ellipse 28% 12% at 50% 89%, #030506b3, transparent);
+      transition: opacity 300ms ease;
+    }
+  }
+
+  .oracle-art {
+    width: min(65%, 8.25rem, 16vh);
+    isolation: isolate;
+    .oracle-mist {
+      position: absolute;
+      inset: 5% 10% 30%;
+      overflow: hidden;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 3%;
+        background:
+          radial-gradient(ellipse 18% 41% at 34% 42%, #ca7aff9e, transparent),
+          radial-gradient(ellipse 24% 32% at 65% 64%, #58ffe799, transparent),
+          conic-gradient(
+            from 40deg,
+            transparent,
+            #ba88ff59,
+            transparent 35%,
+            #84fff340,
+            transparent 87%
+          );
+        mask-image: radial-gradient(circle, black 25%, transparent 71%);
+        animation: oracle-swirls 16s linear infinite;
+        animation-play-state: var(--visible-animation-state, paused);
+      }
+    }
+    .oracle-spark {
+      position: absolute;
+      top: 26%;
+      left: -13%;
+      width: 0.85rem;
+      aspect-ratio: 1;
+      background: radial-gradient(closest-side, #ffca7899, transparent);
+      animation: oracle-twinkle 6s ease-in-out infinite;
+      animation-play-state: var(--visible-animation-state, paused);
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 12%;
+        background: #ffe2a6;
+        clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+      }
+      &:nth-last-child(3) {
+        top: 8%;
+        left: 86%;
+        animation-delay: -2.2s;
+      }
+      &:nth-last-child(2) {
+        top: 49%;
+        left: 107%;
+        animation-delay: -4.1s;
+      }
+      &:last-child {
+        top: 67%;
+        left: -5%;
+        animation-delay: -1.1s;
+        width: 0.55rem;
+      }
+    }
+  }
+
+  .woodland-board {
+    .woodland-card {
+      background: var(--card);
+    }
+    .woodland-card[data-agent="working"] {
+      border-color: #ad8add;
+    }
+    .woodland-card:is([data-agent="input"], [data-agent="approval"]) {
+      border-color: #dca248ac;
+    }
+    .woodland-working {
+      background: #b57aff29;
+      border-color: #c89eff70;
+      color: #5e2494;
+    }
+    .woodland-waiting {
+      background: #eea53826;
+      border-color: #dca24877;
+      color: #794508;
+    }
+    .woodland-lane {
+      background: color-mix(in srgb, var(--muted) 30%, transparent);
+    }
+    [data-lane] {
+      color: var(--muted-foreground);
+    }
+    @variant dark {
+      .woodland-working {
+        color: #e1c8ff;
+      }
+      .woodland-waiting {
+        color: #ffe2a6;
+      }
+      .woodland-card[data-agent="working"] {
+        border-color: #ad8addd4;
+        background:
+          radial-gradient(circle 11rem at 1rem 1rem, #9a5fff24, transparent),
+          radial-gradient(circle 8rem at bottom right, #70d4c60e, transparent), #23212f;
+        box-shadow: 0 1px 13px #945aff38;
+        --contrast-card-foreground: #f1f3ec;
+        --contrast-muted-foreground: #d6cbe7;
+      }
+    }
+  }
+
+  [data-theme-id="night-woodland"] .woodland-board {
+    .woodland-lanes {
+      background:
+        linear-gradient(#f1f3ece8, #f1f3eced),
+        url("./board.webp") center / 52rem auto;
+    }
+    @variant dark {
+      --contrast-border: #9fb2a133;
+      --muted: #ffffff14;
+      .woodland-lane {
+        background: #101917cc;
+      }
+      [data-lane="New"] {
+        color: #a4b9c1;
+      }
+      [data-lane="To-Do"] {
+        color: #e3bf80;
+      }
+      [data-lane="In Dev"] {
+        color: #c0a0f1;
+      }
+      [data-lane="In Code Review"] {
+        color: #81caaa;
+      }
+      [data-lane="In QA"] {
+        color: #91b9e8;
+      }
+      .woodland-lanes {
+        background:
+          linear-gradient(#09100f69, #09100f86),
+          url("./board.webp") center / 52rem auto;
+      }
+    }
+  }
+
+  /* The mockup's 60 orbit frames, one revolution every 2.5 seconds. */
+  .working-orbit {
+    display: block;
+    width: 6000%;
+    height: 100%;
+    background: url("./orbit.webp") 0 0 / 100% 100% no-repeat;
+    animation: star-orbit 2.5s steps(60, end) infinite;
+    animation-play-state: var(--visible-animation-state, paused);
+  }
+}
+
+@keyframes star-orbit {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes oracle-swirls {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes oracle-twinkle {
+  0%,
+  42%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.55);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
